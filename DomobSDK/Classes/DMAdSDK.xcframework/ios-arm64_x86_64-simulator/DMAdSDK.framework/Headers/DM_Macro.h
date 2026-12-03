@@ -85,13 +85,6 @@ NS_ASSUME_NONNULL_BEGIN
 //当前语言
 #define CurrentLanguage ([NSLocale preferredLanguages] objectAtIndex:0])
 
-//-------------------打印日志-------------------------
-#ifdef DEBUG //开发阶段
-#define DLog(format,...) printf("[%s %s] FUNCTION:%s [Line %d] %s\n", __DATE__, __TIME__, __PRETTY_FUNCTION__, __LINE__,  [[NSString stringWithFormat:(format), ##__VA_ARGS__] UTF8String])
-#else //发布阶段
-#define DLog(...)
-#endif
-
 //定义UIImage对象
 #define ImageWithFile(_pointer) [UIImage imageWithContentsOfFile:([[KLanguage ToolBundle] pathForResource:[NSString stringWithFormat:@"%@@%dx", _pointer, (int)[UIScreen mainScreen].nativeScale] ofType:@"png"])]
 #define IMAGE_NAMED(name) [UIImage imageNamed:name]

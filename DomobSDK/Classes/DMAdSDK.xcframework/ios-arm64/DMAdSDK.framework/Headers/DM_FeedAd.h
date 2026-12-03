@@ -36,9 +36,9 @@ NS_ASSUME_NONNULL_BEGIN
 //用于处理自渲染时的数据模型
 @property (nonatomic,strong) DM_ADModel *feedModel;
 @property (nonatomic , copy) NSString * rid ;
-/// 外部注入的链路请求 ID（ap）；若设置则优先使用，否则自动生成
+/// 外部注入的请求 ID；若设置则优先使用，否则自动生成
 @property (nonatomic, copy, nullable) NSString *requestId;
-/// 外部注入的 ADN 请求 ID（aq）；若设置则优先使用，否则自动生成
+/// 外部注入的广告请求 ID；若设置则优先使用，否则自动生成
 @property (nonatomic, copy, nullable) NSString *adnrequestId;
 
 
@@ -51,7 +51,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)biddingFeedSuccess:(long)price;
 //竞价失败的上报
 - (void)biddingFeedFailed:(long)price Code:(DMAdBiddingCode)code;
-/// 广告加载成功后调用，根据 shakeCallback 配置返回摇一摇信息；0-关闭时返回 nil
+/// 广告加载成功后调用，返回摇一摇信息；未开启时返回 nil
 - (nullable DMShakeInfo *)getShakeInfo;
 
 @end

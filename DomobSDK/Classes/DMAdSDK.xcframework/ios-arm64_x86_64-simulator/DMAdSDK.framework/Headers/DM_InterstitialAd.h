@@ -25,9 +25,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, weak) UIViewController *presentAdViewController;
 @property (nonatomic , copy) NSString * materialId ;
 @property (nonatomic , copy) NSString * rid ;
-/// 外部注入的链路请求 ID（ap）；若设置则优先使用，否则自动生成
+/// 外部注入的请求 ID；若设置则优先使用，否则自动生成
 @property (nonatomic, copy, nullable) NSString *requestId;
-/// 外部注入的 ADN 请求 ID（aq）；若设置则优先使用，否则自动生成
+/// 外部注入的广告请求 ID；若设置则优先使用，否则自动生成
 @property (nonatomic, copy, nullable) NSString *adnrequestId;
 
 /// 初始化信息流广告和配置代理
@@ -41,7 +41,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// 展示广告
 /// - Parameter viewController: 传入一个控制器
 -(void)showInterstitialViewInRootViewController:(UIViewController *)viewController;
-/// 广告加载成功后调用，根据 shakeCallback 配置返回摇一摇信息；0-关闭时返回 nil
+/// 广告加载成功后调用，返回摇一摇信息；未开启时返回 nil
 - (nullable DMShakeInfo *)getShakeInfo;
 
 @end

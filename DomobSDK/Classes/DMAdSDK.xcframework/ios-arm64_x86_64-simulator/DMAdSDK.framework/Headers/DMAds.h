@@ -52,9 +52,9 @@ typedef void(^CompletionEvent)(BOOL success);
 +(instancetype)shareInstance;
 /// 隐私配置，需在 initSDK 前调用
 - (void)setPrivacyConfig:(DMPrivacyConfig *)config;
-/// 初始化 SDK。appid 为媒体必传参数（服务端 Device.appid 预留字段 44）；传空串仍可初始化，但 DEBUG 下会告警
+/// 初始化 SDK。appid 为媒体必传参数
 -(void)initSDKWithAppId:(NSString *)appId;
-/// 初始化 SDK 并提前发起一次开屏预加载，冷启动广告展示速度更快，建议在适配器集成完善后使用。
+/// 初始化 SDK（优化模式），冷启动广告展示速度更快，建议在适配器集成完善后使用。
 -(void)initSDKOptimizedWithAppId:(NSString *)appId;
 //聚合初始化
 -(void)initUnionSDKCompletion:(CompletionEvent) completion;
@@ -64,9 +64,9 @@ typedef void(^CompletionEvent)(BOOL success);
 -(NSString*)getSdkDevice;
 //
 -(NSString*)getUnionSdkTracker:(DMUnionTrackerModel *)unionTrackerModel templateId:(AdTemplateId)templateId;
-/// 根据我方 slotID 获取 GroMore 竞价场景下的 ECPM 价格（单位：分），来源为服务端配置的 expandData 字段
+/// 根据我方 slotID 获取 GroMore 竞价场景下的 ECPM 价格（单位：分）
 - (long)getGromoreECPMForSlotID:(NSString *)slotID;
-/// 切换到本地测试环境，所有请求指向 10.0.0.203:8181
+/// 切换测试环境
 - (void)switchToTestEnvironment;
 
 @end
