@@ -1,29 +1,22 @@
-# DomobAdSDK
+# DomobSDK（多盟广告 SDK，iOS）
 
-[![CI Status](https://img.shields.io/travis/dmdsp/DomobAdSDK.svg?style=flat)](https://travis-ci.org/dmdsp/DomobAdSDK)
-[![Version](https://img.shields.io/cocoapods/v/DomobAdSDK.svg?style=flat)](https://cocoapods.org/pods/DomobAdSDK)
-[![License](https://img.shields.io/cocoapods/l/DomobAdSDK.svg?style=flat)](https://cocoapods.org/pods/DomobAdSDK)
-[![Platform](https://img.shields.io/cocoapods/p/DomobAdSDK.svg?style=flat)](https://cocoapods.org/pods/DomobAdSDK)
+仅通过 Swift Package Manager 分发 DMAdSDK 本体。
 
-## Example
+## 安装
 
-To run the example project, clone the repo, and run `pod install` from the Example directory first.
+Xcode：File > Add Package Dependencies，填入仓库地址 `git@github.com:dmdsp/DomobAdSDK.git`，勾选 `DMAdSDK`。
 
-## Requirements
+或在 Package.swift 中：
 
-## Installation
-
-DomobAdSDK is available through [CocoaPods](https://cocoapods.org). To install
-it, simply add the following line to your Podfile:
-
-```ruby
-pod 'DomobSDK'
+```swift
+.package(url: "git@github.com:dmdsp/DomobAdSDK.git", from: "4.0.0")
 ```
 
-## Author
+## 要求
 
-dmdsp, shilin.liu@domob.cn
+- iOS 12.0+
+- 无需设置 `-ObjC`
 
 ## License
 
-DomobAdSDK is available under the MIT license. See the LICENSE file for more info.
+MIT，详见 LICENSE。

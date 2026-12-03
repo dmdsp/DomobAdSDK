@@ -52,10 +52,10 @@ typedef void(^CompletionEvent)(BOOL success);
 +(instancetype)shareInstance;
 /// 隐私配置，需在 initSDK 前调用
 - (void)setPrivacyConfig:(DMPrivacyConfig *)config;
-//SDK 初始化
--(void)initSDK;
-/// 优化版初始化，冷启动广告展示速度更快，建议在适配器集成完善后使用。
--(void)initSDKOptimized;
+/// 初始化 SDK。appid 为媒体必传参数（服务端 Device.appid 预留字段 44）；传空串仍可初始化，但 DEBUG 下会告警
+-(void)initSDKWithAppId:(NSString *)appId;
+/// 初始化 SDK 并提前发起一次开屏预加载，冷启动广告展示速度更快，建议在适配器集成完善后使用。
+-(void)initSDKOptimizedWithAppId:(NSString *)appId;
 //聚合初始化
 -(void)initUnionSDKCompletion:(CompletionEvent) completion;
 //获取SDK版本号

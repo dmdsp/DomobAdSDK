@@ -6,6 +6,7 @@
 //
 
 #import <UIKit/UIKit.h>
+@class DMTrackContext;
 #import <DMAdSDK/DM_FeedAd.h>
 #import <AVFoundation/AVFoundation.h>
 
@@ -79,6 +80,8 @@ typedef void(^VideoDidPauseEvent)(void);
 @property (nonatomic, copy) DetailViewDidClose detailViewDidClose;
 @property (nonatomic, copy) DetailViewDidPresentScreen detailViewDidPresentScreen;
 @property (nonatomic, copy) VideoDidPauseEvent videoPauseEvent;
+/// 视频暂停后恢复播放（埋点 7004）
+@property (nonatomic, copy) VideoDidPauseEvent videoResumeEvent;
 //广告创意类型
 @property (nonatomic, assign) DMAdCreativeType creativeType;
 
@@ -89,6 +92,9 @@ typedef void(^VideoDidPauseEvent)(void);
 - (void)registerClickableViews:(NSArray<__kindof UIView *> *_Nullable)clickableViews;
 //移除点击
 - (void)removeClickableViews;
+
+/// 埋点 V2 链路上下文（由对应广告类在渲染前注入）
+@property (nonatomic, strong, nullable) DMTrackContext *trackContext;
 
 @end
 
